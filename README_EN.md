@@ -19,3 +19,9 @@ Designed by [Mitfart](https://github.com/Mitfart) as an independent, abstract we
 - `fonts/` — available font files, where provided with the project materials.
 
 [Русский](README.md)
+
+## Original image filenames
+
+- `assets/asset-1.png` — `01 (18).png`
+- `assets/asset-2.png` — `image 2.png`
+- `assets/asset-3.png` — `image-1.png`

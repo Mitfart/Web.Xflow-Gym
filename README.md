@@ -19,3 +19,9 @@
 - `fonts/` — доступные файлы шрифтов, если они были в материалах проекта.
 
 [English](README_EN.md)
+
+## Исходные имена изображений
+
+- `assets/asset-1.png` — `01 (18).png`
+- `assets/asset-2.png` — `image 2.png`
+- `assets/asset-3.png` — `image-1.png`
