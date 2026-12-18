@@ -4,7 +4,7 @@
 @font-face { font-family: HelveticaNeueCyr; src: url("fonts/HELVETICANEUECYR-ROMAN.TTF"); font-display: swap; }
 * { box-sizing: border-box; }
 img { user-select: none; -webkit-user-select: none; -webkit-user-drag: none; pointer-events: none; }
-:root { color: #174767; background: #f5fdff; font-family: Inter, sans-serif; --u: min(calc(100vw / 1440), calc(100dvh / 960)); }
+:root { color: #174767; background: #f5fdff; font-family: Inter, sans-serif; --u: 1px; }
 html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
 button, input { font: inherit; }
 button { cursor: pointer; color: inherit; }
@@ -27,7 +27,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #174767; outline-offs
 .navigation button { display: flex; width: 100%; justify-content: space-between; gap: 20px; border: 0; border-bottom: 1px solid #17476720; background: none; padding: 18px 4px; text-align: left; }
 .navigation button:last-child { border-bottom: 0; }
 .tagline { position: absolute; top: calc(20 * var(--u)); right: calc(20 * var(--u)); margin: 0; width: calc(250 * var(--u)); text-align: right; text-transform: uppercase; font-size: calc(16 * var(--u)); line-height: 1.2; }
-.title { position: absolute; left: calc(20 * var(--u)); bottom: calc(22 * var(--u)); margin: 0; font-family: HelveticaNeueCyr, sans-serif; font-size: calc(120 * var(--u)); font-weight: 400; line-height: .75; letter-spacing: -.03em; }
+.title { position: absolute; left: calc(20 * var(--u)); bottom: calc(22 * var(--u)); width: calc(427 * var(--u)); margin: 0; font-family: HelveticaNeueCyr, sans-serif; font-size: calc(120 * var(--u)); font-weight: 400; line-height: .75; letter-spacing: -.03em; }
 .statistics { position: absolute; right: calc(50 * var(--u)); top: calc(136 * var(--u)); display: grid; gap: calc(32 * var(--u)); }
 .stat { width: calc(220 * var(--u)); aspect-ratio: 220 / 251; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(20 * var(--u)); padding: calc(24 * var(--u)); border: 1px solid #ffffffa6; border-radius: calc(24 * var(--u)); background: #ffffff1a; backdrop-filter: blur(25px); color: white; }
 .diagram { position: relative; width: calc(108 * var(--u)); aspect-ratio: 1; flex: none; display: grid; place-items: center; }
@@ -36,7 +36,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #174767; outline-offs
 .stat p { font-size: calc(16 * var(--u)); text-transform: uppercase; text-align: center; line-height: 1.2; margin: 0; }
 .special { position: absolute; left: calc(50 * var(--u)); bottom: calc(290 * var(--u)); display: flex; align-items: center; gap: calc(12 * var(--u)); padding: 0; border: 0; background: none; color: white; text-transform: uppercase; text-align: left; font-size: calc(16 * var(--u)); font-weight: 600; line-height: 1.2; letter-spacing: .03em; }
 .free { display: grid; place-items: center; width: calc(64 * var(--u)); aspect-ratio: 1; flex: none; border-radius: 50%; color: #9c1796; background: white; font-size: calc(24 * var(--u)); letter-spacing: -.1em; }
-.video { position: absolute; left: 35.76%; bottom: calc(50 * var(--u)); width: calc(280 * var(--u)); aspect-ratio: 14 / 9; padding: 0; overflow: hidden; border: 1px solid #ffffff80; border-radius: calc(24 * var(--u)); background: transparent; }
+.video { position: absolute; left: calc(515 * var(--u)); bottom: calc(50 * var(--u)); width: calc(280 * var(--u)); aspect-ratio: 14 / 9; padding: 0; overflow: hidden; border: 1px solid #ffffff80; border-radius: calc(24 * var(--u)); background: transparent; }
 .video img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .play { position: absolute; top: calc(16 * var(--u)); right: calc(16 * var(--u)); width: calc(49 * var(--u)); aspect-ratio: 1; display: grid; place-items: center; padding-left: .1em; border-radius: 50%; background: #f5fdff; font-size: calc(22 * var(--u)); }
 .enquire { position: absolute; right: calc(20 * var(--u)); bottom: calc(20 * var(--u)); display: flex; align-items: center; justify-content: center; gap: calc(8 * var(--u)); width: calc(250 * var(--u)); aspect-ratio: 25 / 21; border: 1px solid #0002; border-radius: calc(24 * var(--u)); background: #19e4a4; text-transform: uppercase; font-size: calc(16 * var(--u)); font-weight: 600; letter-spacing: .05em; }
@@ -54,6 +54,19 @@ input { width: 100%; padding: 12px; border: 1px solid #b0c5d0; border-radius: 8p
 .tour { width: min(900px, calc(100% - 32px)); padding: 12px; }
 .tour img { display: block; width: 100%; border-radius: 16px; }
 .tour .close { position: absolute; right: 24px; top: 24px; }
+@media (min-width: 801px) and (max-height: 939px) {
+  .statistics { display: flex; gap: calc(20 * var(--u)); }
+}
+@media (min-width: 801px) and (max-width: 1179px) {
+  .statistics { display: flex; gap: calc(20 * var(--u)); }
+  .video { left: calc(30 * var(--u)); top: calc(136 * var(--u)); bottom: auto; }
+}
+@media (min-width: 801px) and (max-height: 699px) {
+  :root { --u: min(1px, calc(100dvh / 700)); }
+}
+@media (min-width: 801px) and (max-width: 1000px) {
+  :root { --u: min(.75px, calc(100dvh / 700)); }
+}
 @media (max-width: 800px) {
   :root { --v: calc(100dvh / 956); --u: min(calc(100vw / 440), calc(1.15 * var(--v))); background: white; }
   .landing { height: 100dvh; }
@@ -70,7 +83,7 @@ input { width: 100%; padding: 12px; border: 1px solid #b0c5d0; border-radius: 8p
   .diagram { width: min(calc(108 * var(--u)), calc(100 * var(--v))); }
   .special { left: max(calc(30 * var(--u)), calc(50% - 190 * var(--u))); bottom: calc(213 * var(--v)); }
   .free { width: calc(64 * var(--v)); }
-  .video { left: calc(50% - 190 * min(var(--u), var(--v))); bottom: calc(30 * var(--v)); width: calc(180 * min(var(--u), var(--v))); aspect-ratio: 180 / 117; }
+  .video { left: calc(50% - 190 * min(var(--u), var(--v))); top: auto; bottom: calc(30 * var(--v)); width: calc(180 * min(var(--u), var(--v))); aspect-ratio: 180 / 117; }
   .enquire { right: calc(50% - 190 * min(var(--u), var(--v))); bottom: calc(30 * var(--v)); width: calc(180 * min(var(--u), var(--v))); aspect-ratio: 180 / 117; letter-spacing: 0; font-size: calc(16 * min(var(--u), var(--v))); }
   .play { width: calc(49 * min(var(--u), var(--v))); top: calc(12 * var(--v)); right: calc(12 * var(--v)); }
 }
