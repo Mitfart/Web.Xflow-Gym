@@ -71,14 +71,12 @@ const tagline = document.querySelector(".tagline");
 const title = document.querySelector(".title");
 const video = document.querySelector(".video");
 const enquire = document.querySelector(".enquire");
-const statistics = document.querySelector(".statistics");
 const header = document.querySelector(".header");
 const nativePathClip = CSS.supports("clip-path", 'path("M0 0 H1 V1 Z")');
 let contourFrame = 0;
 let lastContour = "";
 let lastTransform = "";
-let lastStatsScale = "";
-let lastPhotoTransform = "";
+let lastPhotoClip = "";
 let resizeTimer = 0;
 let viewportWidth = innerWidth;
 let viewportHeight = innerHeight;
@@ -93,17 +91,15 @@ function updateBentoContour() {
   const cta = enquire.getBoundingClientRect();
   // --u can be a CSS math expression, so use a measured fixed-unit object.
   const u = button.width / (mobile ? 56 : 355);
-  const v = mobile ? landing.clientHeight / 956 : u;
+  const v = u;
   const r = Math.min(48 * u, 48 * v, w / 12, h / 12);
   const preview = mobile ? video.getBoundingClientRect() : null;
   const heading = mobile ? null : title.getBoundingClientRect();
   const footerTop = mobile
     ? Math.min(preview.top, cta.top) - 30 * v
     : Math.min(heading.top - 60 * u, cta.top - 30 * u);
-  const availableStatsHeight = footerTop - bounds.top - 116 * u - 28 * u;
-  const statsScale = mobile ? "1" : Math.max(.15, Math.min(1, availableStatsHeight / (534 * u))).toFixed(5);
   let tlw, tlh, trw, trh, top = 0;
-  let photoShift = 0;
+  let photoInset = 0;
 
   if (mobile) {
     const logo = brand.getBoundingClientRect();
@@ -122,11 +118,8 @@ function updateBentoContour() {
     const headerBounds = header.getBoundingClientRect();
     const panelBottom = headerBounds.top + navigation.offsetTop + navigation.offsetHeight - bounds.top;
     if (mobile) {
-      const shift = Math.max(0, panelBottom + 24 * v - top);
-      photoShift = shift;
-      top += shift;
-      tlh += shift;
-      trh += shift;
+      // Reveal a level shelf without translating the photograph or its content.
+      photoInset = panelBottom + 24 * v;
     } else {
       tlh = Math.max(tlh, panelBottom + 30 * u);
     }
@@ -136,7 +129,7 @@ function updateBentoContour() {
   const path = [`M ${tlw + leftRadius} ${top}`];
   if (trw && trh) {
     path.push(`H ${w - trw - rightRadius} Q ${w - trw} ${top} ${w - trw} ${top + rightRadius}`,
-      `Q ${w - trw} ${trh} ${w - trw + rightRadius} ${trh}`,
+      `V ${trh - rightRadius} Q ${w - trw} ${trh} ${w - trw + rightRadius} ${trh}`,
       `H ${w - r} Q ${w} ${trh} ${w} ${trh + r}`);
   } else {
     path.push(`H ${w - r} Q ${w} ${top} ${w} ${top + r}`);
@@ -158,18 +151,14 @@ function updateBentoContour() {
   }
   path.push(`V ${tlh + r} Q 0 ${tlh} ${r} ${tlh}`,
     `H ${tlw - leftRadius} Q ${tlw} ${tlh} ${tlw} ${tlh - leftRadius}`,
-    `Q ${tlw} ${top} ${tlw + leftRadius} ${top} Z`);
+    `V ${top + leftRadius} Q ${tlw} ${top} ${tlw + leftRadius} ${top} Z`);
   const contour = mobile ? mobileContour : desktopContour;
   const d = path.join(" ");
   // Batch writes after measurements and skip unchanged geometry.
-  if (statsScale !== lastStatsScale) {
-    statistics.style.setProperty("--stats-scale", statsScale);
-    lastStatsScale = statsScale;
-  }
-  const photoTransform = photoShift ? `translateY(${photoShift}px)` : "none";
-  if (photoTransform !== lastPhotoTransform) {
-    scenePhoto.style.transform = photoTransform;
-    lastPhotoTransform = photoTransform;
+  const photoClip = mobile ? `inset(${photoInset}px 0 0 round ${r}px ${r}px 0 0)` : "none";
+  if (photoClip !== lastPhotoClip) {
+    scenePhoto.style.clipPath = photoClip;
+    lastPhotoClip = photoClip;
   }
   if (d !== lastContour) {
     if (nativePathClip) scene.style.clipPath = `path("${d}")`;
