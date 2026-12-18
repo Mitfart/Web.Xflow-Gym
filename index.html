@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5fdff">
+  <meta name="description" content="X’FLOW GYM — стильный фитнес-клуб, где традиция встречается с современностью.">
+  <title>X’FLOW GYM</title>
+  <link rel="preload" href="fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="landing">
+    <div class="scene" aria-hidden="true"></div>
+    <header class="header">
+      <a class="mobile-brand" href="./" aria-label="X’FLOW GYM">X’FLOW<br>GYM</a>
+      <button class="menu-button" aria-expanded="false" aria-controls="navigation">
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="menu-label">Направления</span>
+      </button>
+      <nav class="navigation" id="navigation" hidden aria-label="Направления тренировок">
+        <button data-enquire="Силовые тренировки">Силовые тренировки <span>→</span></button>
+        <button data-enquire="Йога">Йога <span>→</span></button>
+        <button data-enquire="Пилатес">Пилатес <span>→</span></button>
+      </nav>
+    </header>
+    <p class="tagline">[ Стильный фитнес-клуб,<br>где традиция встречается<br>с современностью ]</p>
+    <h1 class="title">X’FLOW<br>GYM</h1>
+    <div class="statistics">
+      <article class="stat">
+        <div class="diagram" data-square><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="52" pathLength="100" stroke-dasharray="95 5" transform="rotate(0 56 56)"/></svg><strong>95%</strong></div>
+        <p>Довольных<br>клиентов</p>
+      </article>
+      <article class="stat">
+        <div class="diagram" data-square><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="52"/></svg><strong>100%</strong></div>
+        <p>Импортное<br>оборудование</p>
+      </article>
+    </div>
+    <button class="special" data-enquire="Первая персональная тренировка">
+      <span class="free" data-square aria-hidden="true">0₽</span>
+      <span>Первая персональная<br>тренировка бесплатно</span>
+    </button>
+    <button class="video" data-tour aria-label="Посмотреть зал X’FLOW">
+      <img src="assets/figma-source-2.png" alt="Светлый тренировочный зал X’FLOW">
+      <span class="play" data-square aria-hidden="true">▶</span>
+    </button>
+    <button class="enquire" data-enquire="Знакомство с X’FLOW">Записаться <span aria-hidden="true">→</span></button>
+  </main>
+  <dialog id="enquiry" aria-labelledby="enquiry-title">
+    <button class="close" aria-label="Закрыть" data-close>×</button>
+    <h2 id="enquiry-title">Знакомство с X’FLOW</h2>
+    <p>Портфолио-концепт. Форма демонстрационная: контакты не отправляются.</p>
+    <form><label>Ваше имя<input name="name" autocomplete="given-name" required></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" required></label><button class="submit">Проверить заявку</button><p class="form-status" role="status"></p></form>
+  </dialog>
+  <dialog id="tour" class="tour" aria-label="Тренировочный зал"><button class="close" aria-label="Закрыть" data-close>×</button><img src="assets/figma-source-2.png" alt="Тренировочный зал X’FLOW"></dialog>
+</body>
+</html>
