@@ -89,8 +89,8 @@ function updateBentoContour() {
   const mobile = getComputedStyle(brand).display !== "none";
   const button = menu.getBoundingClientRect();
   const cta = enquire.getBoundingClientRect();
-  // --u can be a CSS math expression, so use a measured fixed-unit object.
-  const u = button.width / (mobile ? 56 : 355);
+  // Use the layout width, never the transient bounds of a pressed/animated button.
+  const u = parseFloat(getComputedStyle(menu).width) / (mobile ? 56 : 355);
   const v = u;
   const r = Math.min(48 * u, 48 * v, w / 12, h / 12);
   const preview = mobile ? video.getBoundingClientRect() : null;
@@ -114,6 +114,9 @@ function updateBentoContour() {
     trw = note.width ? bounds.right - note.left + 30 * u : 0;
     trh = note.height ? note.bottom - bounds.top + 30 * u : 0;
   }
+  // The cutout grows only vertically; its corner radii stay identical in both states.
+  const leftRadius = Math.min(r, (tlh - top) / 2);
+  const rightRadius = Math.min(r, (trh - top) / 2);
   if (menu.getAttribute("aria-expanded") === "true") {
     const headerBounds = header.getBoundingClientRect();
     const panelBottom = headerBounds.top + navigation.offsetTop + navigation.offsetHeight - bounds.top;
@@ -124,8 +127,6 @@ function updateBentoContour() {
       tlh = Math.max(tlh, panelBottom + 30 * u);
     }
   }
-  const leftRadius = Math.min(r, (tlh - top) / 2);
-  const rightRadius = Math.min(r, (trh - top) / 2);
   const path = [`M ${tlw + leftRadius} ${top}`];
   if (trw && trh) {
     path.push(`H ${w - trw - rightRadius} Q ${w - trw} ${top} ${w - trw} ${top + rightRadius}`,
