@@ -1,4 +1,12 @@
 const menu = document.querySelector(".menu-button");
+document.querySelectorAll("img").forEach((image) => { image.draggable = false; });
+document.addEventListener("dragstart", (event) => {
+  if (event.target instanceof HTMLImageElement) event.preventDefault();
+});
+document.addEventListener("contextmenu", (event) => {
+  const target = event.target;
+  if (target instanceof Element && (target.matches("img, [data-background-surface]") || target.closest("[data-image-surface]"))) event.preventDefault();
+});
 const navigation = document.querySelector("#navigation");
 function closeMenu() {
   menu.setAttribute("aria-expanded", "false");
